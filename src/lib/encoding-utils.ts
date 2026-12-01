@@ -5,7 +5,7 @@ import * as Encoding from "encoding-japanese";
  * @param text UTF-8の文字列
  * @returns Shift-JISにエンコードされたUint8Array
  */
-export function convertToShiftJis(text: string): Uint8Array {
+export function convertToShiftJis(text: string): Uint8Array<ArrayBuffer> {
   // encoding-japanese を使用してUTF-8からShift-JISへ変換
   const unicodeArray = Encoding.stringToCode(text);
   const sjisArray = Encoding.convert(unicodeArray, {

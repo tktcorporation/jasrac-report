@@ -1,6 +1,5 @@
-import { Eye, FileText, Info } from "lucide-react";
+import { Eye } from "lucide-react";
 import { useEffect, useState } from "react";
-import { convertToTsv } from "../lib/jasrac-bridge";
 import type { JasracInfo } from "../lib/jasrac-types";
 import { TsvValidator } from "./tsv-validator";
 import { Badge } from "./ui/badge";
@@ -14,7 +13,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "./ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Progress } from "./ui/progress";
@@ -141,37 +139,6 @@ export function SearchResults({
   // 選択された結果を取得
   const getSelectedResults = (): JasracInfo[] => {
     return results.filter((_, index) => selectedItems[index]);
-  };
-
-  // TSVに変換する関数
-  const generateTsvFromResults = () => {
-    // 選択された結果を抽出
-    const selectedResults = getSelectedResults();
-
-    if (selectedResults.length === 0) {
-      alert("TSVに変換する曲を選択してください");
-      return;
-    }
-
-    // TSVに変換
-    const tsvContent = convertToTsv(selectedResults);
-
-    // Blobを作成してダウンロードリンクを生成
-    const blob = new Blob([tsvContent], { type: "text/tab-separated-values" });
-    const url = URL.createObjectURL(blob);
-
-    // ダウンロードリンクを作成して自動クリック
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "jasrac_report.tsv";
-    document.body.appendChild(a);
-    a.click();
-
-    // 不要になったオブジェクトを解放
-    window.setTimeout(() => {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 0);
   };
 
   // チェックボックスの変更を処理する関数

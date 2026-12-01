@@ -1,4 +1,4 @@
-import { Clipboard, Edit, Search, Trash } from "lucide-react";
+import { Clipboard, Search } from "lucide-react";
 import { useCallback, useState } from "react";
 import type { SongInfo } from "../lib/jasrac-types";
 import { Button } from "./ui/button";

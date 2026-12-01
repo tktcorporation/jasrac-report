@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Music, TableIcon } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { PlaywrightLogsPanel } from "../components/playwright-logs-panel";
 import { SearchResults } from "../components/search-results";
 import { SongInputForm } from "../components/song-input-form";
-import { getJasracResults, getPlaywrightLogs, searchJasracInfo } from "../lib/jasrac-bridge";
+import { getJasracResults } from "../lib/jasrac-bridge";
 import type { JasracInfo, SongInfo } from "../lib/jasrac-types";
 
 export const Route = createFileRoute("/")({
@@ -214,47 +214,6 @@ function App() {
   // ログを手動で更新する
   const refreshLogs = async () => {
     await fetchPlaywrightLogs();
-  };
-
-  // 同じ作品コードの楽曲を一つにまとめる関数
-  const removeDuplicateWorkCodes = (results: JasracInfo[]): JasracInfo[] => {
-    const workCodeMap = new Map<string, JasracInfo>();
-
-    // 各結果を処理して、作品コードごとにマッピング
-    for (const result of results) {
-      const workCode = result.workCode;
-
-      // この作品コードが未処理の場合
-      if (!workCodeMap.has(workCode)) {
-        workCodeMap.set(workCode, result);
-      } else {
-        // すでに同じ作品コードの楽曲が存在する場合
-        const existing = workCodeMap.get(workCode);
-        if (!existing) continue;
-
-        // alternativesに情報を追加（もし存在して重複していなければ）
-        if (result.alternatives && result.alternatives.length > 0) {
-          existing.alternatives = existing.alternatives || [];
-
-          // alternativesから重複しないものだけを追加
-          for (const alt of result.alternatives) {
-            if (alt.workCode === existing.workCode) continue;
-
-            // 既存のalternativesに含まれていないか確認
-            const isDuplicate = existing.alternatives.some(
-              (existingAlt) => existingAlt.workCode === alt.workCode,
-            );
-
-            if (!isDuplicate) {
-              existing.alternatives.push(alt);
-            }
-          }
-        }
-      }
-    }
-
-    // Mapの値を配列に変換して返す
-    return Array.from(workCodeMap.values());
   };
 
   return (

@@ -72,6 +72,8 @@ pnpm jasrac-collector --dummy
 
 ## インストールと起動
 
+アプリ本体の依存管理は pnpm を使用します。CI も同じ `pnpm-lock.yaml` からインストールします。
+
 ```bash
 # 依存関係のインストール
 pnpm install
