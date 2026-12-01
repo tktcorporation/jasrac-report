@@ -1,11 +1,9 @@
-import { AlertCircle, CheckCircle, Download, Edit, HelpCircle, Info, XCircle } from "lucide-react";
+import { AlertCircle, CheckCircle, Download, HelpCircle, XCircle } from "lucide-react";
 import { useRef, useState } from "react";
-import { convertToShiftJis, createShiftJisBlob, downloadBlob } from "../lib/encoding-utils";
+import { createShiftJisBlob, downloadBlob } from "../lib/encoding-utils";
 import type { JasracInfo } from "../lib/jasrac-types";
 import { columnRules, expectedHeaders, generalNotes } from "../lib/tsv-rules";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
-import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./ui/card";
 import { Input } from "./ui/input";
@@ -21,24 +19,13 @@ interface TsvRowData {
   [key: string]: string;
 }
 
-// _jasracFieldsプロパティのための型
-interface JasracFields {
-  _jasracFields?: Record<string, boolean>;
-}
-
-// 完全な行データの型（TypeScriptの型システムでのみ使用）
-type TsvRowDataComplete = TsvRowData & JasracFields;
-
 export function TsvValidator({ results }: TsvValidatorProps) {
-  const [filename, setFilename] = useState<string>(
-    `jasrac_report_${new Date().toISOString().split("T")[0]}`,
-  );
+  const [filename] = useState<string>(`jasrac_report_${new Date().toISOString().split("T")[0]}`);
   const [isValid, setIsValid] = useState<boolean | null>(null);
   const [hasDataWarnings, setHasDataWarnings] = useState<boolean>(false);
   const [dataValidationErrors, setDataValidationErrors] = useState<
     { row: number; column: string; message: string }[]
   >([]);
-  const [showSpecification, setShowSpecification] = useState<boolean>(false);
   const [licenseNumber, setLicenseNumber] = useState<string>("");
   const [useYearMonth, setUseYearMonth] = useState<string>("");
   const [additionalText, setAdditionalText] = useState<string>("");
@@ -435,7 +422,7 @@ export function TsvValidator({ results }: TsvValidatorProps) {
               <TableBody>
                 {tsvData.slice(0, showRowCount).map((row, rowIndex) => (
                   <TableRow key={`row-${rowIndex}-${row.インターフェイスキーコード || rowIndex}`}>
-                    {expectedHeaders.map((header, cellIndex) => {
+                    {expectedHeaders.map((header) => {
                       const value = row[header] || "";
                       const rule = columnRules[header];
 

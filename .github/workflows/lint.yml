@@ -20,13 +20,11 @@ jobs:
           node-version-file: "package.json"
           cache: "pnpm"
 
-      - run: npm i -g @antfu/ni
-
       - name: install dependencies
-        run: nci
+        run: pnpm install --frozen-lockfile
 
       - name: lint
-        run: nr lint
+        run: pnpm run lint
 
       - name: format check
-        run: nr fmt --check
+        run: pnpm run fmt --check
